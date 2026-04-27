@@ -6,58 +6,51 @@
     android:layout_gravity="center"
     app:cardCornerRadius="25dp"
     app:cardElevation="20dp"
-    app:cardBackgroundColor="#25282B">
+    app:cardBackgroundColor="#FFFFFF"> <RelativeLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="25dp"
+    android:layoutDirection="rtl">
 
-    <RelativeLayout
+    <ImageButton
+        android:id="@+id/btnClosePopup"
+        android:layout_width="35dp"
+        android:layout_height="35dp"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentStart="true"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@android:drawable/ic_menu_close_clear_cancel"
+        app:tint="#1976D2" /> <TextView
+    android:id="@+id/txtTitle"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_centerHorizontal="true"
+    android:text="הוראות שימוש"
+    android:textColor="#0D47A1" android:textSize="22sp"
+    android:textStyle="bold"
+    android:layout_marginBottom="20dp" />
+
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="25dp"
-        android:layoutDirection="rtl">
-
-        <ImageButton
-            android:id="@+id/btnClosePopup"
-            android:layout_width="35dp"
-            android:layout_height="35dp"
-            android:layout_alignParentTop="true"
-            android:layout_alignParentStart="true"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@android:drawable/ic_menu_close_clear_cancel"
-            app:tint="#D4AF37" />
+        android:layout_below="@id/txtTitle"
+        android:orientation="vertical">
 
         <TextView
-            android:id="@+id/txtTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerHorizontal="true"
-            android:text="הוראות שימוש"
-            android:textColor="#D4AF37"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="20dp" />
-
-        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@id/txtTitle"
-            android:orientation="vertical">
+            android:text="• הזן מספר יעד בתיבה.\n• לחץ על 'הפעל הפניית שיחות' להפעלת ההפניה.\n• לחץ על 'ביטול הפניה' להפסקה.\n• סטטוס ההפניה יופיע בראש המסך."
+            android:textColor="#455A64" android:textSize="16sp"
+            android:lineSpacingExtra="10dp" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="• הזן מספר יעד בתיבה.\n• לחץ על 'הפעל שירות' לאישור.\n• לחץ על 'ביטול הפניה' להפסקה.\n• הסטטוס מתעדכן אוטומטית מול הרשת."
-                android:textColor="#FFFFFF"
-                android:textSize="16sp"
-                android:lineSpacingExtra="10dp" />
-
-            <Button
-                android:id="@+id/btnGotIt"
-                android:layout_width="match_parent"
-                android:layout_height="55dp"
-                android:layout_marginTop="25dp"
-                android:backgroundTint="#D4AF37"
-                android:text="הבנתי, תודה"
-                android:textColor="#1A1C1E"
-                app:cornerRadius="12dp" />
-        </LinearLayout>
-    </RelativeLayout>
+        <Button
+            android:id="@+id/btnGotIt"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="25dp"
+            android:backgroundTint="#1976D2" android:text="הבנתי, תודה"
+            android:textColor="#FFFFFF" android:textStyle="bold"
+            app:cornerRadius="12dp" />
+    </LinearLayout>
+</RelativeLayout>
 </androidx.cardview.widget.CardView>

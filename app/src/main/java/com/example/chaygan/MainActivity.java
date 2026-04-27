@@ -62,7 +62,7 @@ public class MainActivity extends AppCompatActivity {
                 new AlertDialog.Builder(this)
                         .setTitle("אישור פעולה")
                         .setMessage("להפעיל הפניה למספר " + num + "?")
-                        .setPositiveButton("אשר", (d, w) -> executeAction("*21*" + num + "#", "שולח בקשה לרשת..."))
+                        .setPositiveButton("אישור", (d, w) -> executeAction("*21*" + num + "#", "שולח בקשה לרשת..."))
                         .setNegativeButton("ביטול", null)
                         .show();
             } else {
@@ -72,14 +72,14 @@ public class MainActivity extends AppCompatActivity {
 
         btnDisable.setOnClickListener(v -> {
             hideKeyboard();
-            executeAction("##21#", "מבטל שירות...");
+            executeAction("##21#", "מבטל הפניה...");
         });
 
         btnRefreshSmall.setOnClickListener(v -> executeAction("*#21#", "מרענן סטטוס..."));
 
         findViewById(R.id.btnInstructions).setOnClickListener(v -> showInstructionsPopup());
 
-        // בדיקה אוטומטית ראשונית
+
         new Handler(Looper.getMainLooper()).postDelayed(() -> executeUssd("*#21#"), 1200);
     }
 
@@ -99,12 +99,10 @@ public class MainActivity extends AppCompatActivity {
                 tvStatus.setText(parseStatus(resStr));
 
                 if (request.contains("*21*")) {
-                    showFinalSuccessDialog("השירות הופעל בהצלחה", "הפניית השיחות פעילה כעת למספר: " + lastInputNumber);
-                    // רענון אוטומטי אחרי הפעלה
+                    showFinalSuccessDialog("ההפניה הופעלה בהצלחה", "הפניית השיחות פעילה כעת למספר: " + lastInputNumber);
                     new Handler(Looper.getMainLooper()).postDelayed(() -> executeUssd("*#21#"), 1000);
                 } else if (request.equals("##21#")) {
-                    showFinalSuccessDialog("השירות הופסק", "הפניית השיחות בוטלה בהצלחה.");
-                    // רענון אוטומטי אחרי ביטול
+                    showFinalSuccessDialog("הפנית השיחות בוטלה", "הפניית השיחות בוטלה בהצלחה.");
                     new Handler(Looper.getMainLooper()).postDelayed(() -> executeUssd("*#21#"), 1000);
                 }
             }
@@ -120,38 +118,38 @@ public class MainActivity extends AppCompatActivity {
     private String parseStatus(String response) {
         if (response == null || response.isEmpty()) return "סטטוס לא ידוע";
 
-        // מחפש מספר טלפון (7 ספרות ומעלה)
+
         Pattern pattern = Pattern.compile("\\d{7,}");
         Matcher matcher = pattern.matcher(response);
 
         if (matcher.find()) {
             String foundNumber = matcher.group();
 
-            // המרה מ-972 ל-0
+
             if (foundNumber.startsWith("972")) {
                 foundNumber = "0" + foundNumber.substring(3);
             }
 
-            tvStatus.setTextColor(Color.parseColor("#4CAF50")); // ירוק
+            tvStatus.setTextColor(Color.parseColor("#4CAF50"));
             return "הפניה פעילה ל: " + foundNumber;
         }
 
         String res = response.toLowerCase();
         if (res.contains("not") || res.contains("disabled") || res.contains("inactive") ||
                 res.contains("בוטלה") || res.contains("מבוטל") || res.contains("כבוי")) {
-            tvStatus.setTextColor(Color.parseColor("#FF5252")); // אדום
+            tvStatus.setTextColor(Color.parseColor("#FF5252"));
             return "ההפניה כבויה";
         }
 
         tvStatus.setTextColor(Color.GRAY);
-        return "לא הוגדרה הפניה";
+        return "ההפניה כבויה";
     }
 
     private void showFinalSuccessDialog(String title, String message) {
         new AlertDialog.Builder(this)
                 .setTitle(title)
                 .setMessage(message)
-                .setPositiveButton("מעולה", null)
+                .setPositiveButton("אישור", null)
                 .show();
     }
 
